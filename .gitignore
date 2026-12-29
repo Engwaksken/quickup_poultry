@@ -1,0 +1,30 @@
+/vendor
+/node_modules
+/.idea
+.env
+.env.backup
+.phpunit.result.cache
+/storage/*.key
+/storage/framework/cache/*
+!/storage/framework/cache/.gitignore
+/storage/framework/sessions/*
+!/storage/framework/sessions/.gitignore
+/storage/framework/views/*
+!/storage/framework/views/.gitignore
+/storage/logs/*
+!/storage/logs/.gitignore
+/bootstrap/cache/*
+!/bootstrap/cache/.gitignore
+/public/storage
+/public/hot
+Homestead.json
+Homestead.yaml
+auth.json
+
+# User uploads and server logs
+/public/uploads/*/*
+!/public/uploads/*/.gitkeep
+error_log
+
+# Contains real credentials and personal data. Remove those before committing it.
+/database/seeders/DatabaseSeeder.php

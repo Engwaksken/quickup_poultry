@@ -1,0 +1,154 @@
+/* Supplementary styles — additive only. Layout, sidebar, topbar, login, cards,
+   tables, forms, and role badges all come from the original style.css.
+   This file only fills in classes the theme genuinely doesn't define. */
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+@media (max-width: 900px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+.total-table { width: 320px; margin-left: auto; border-collapse: collapse; }
+.total-table td { padding: 6px 10px; }
+.total-table .grand td { font-weight: 700; border-top: 2px solid var(--green-950, #111827); }
+
+.photo-card { border: 1px solid var(--border, #eef0f3); border-radius: 10px; padding: 10px; }
+.muted { color: var(--text-muted, #6b7280); font-size: .85rem; }
+
+.form-check label { font-weight: 400; display: flex; align-items: center; gap: 8px; }
+
+.toolbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+[data-live-region] { position: relative; transition: opacity .15s ease; }
+[data-live-region].loading { opacity: .45; pointer-events: none; }
+
+/* Domain status badges (bird/sale/investment lifecycle states) */
+.badge-active, .badge-approved, .badge-paid { background: #16a34a20; color: #16a34a; padding: 2px 10px; border-radius: 20px; font-size: .75rem; font-weight: 600; }
+.badge-inactive, .badge-withdrawn { background: #6b728020; color: #6b7280; padding: 2px 10px; border-radius: 20px; font-size: .75rem; font-weight: 600; }
+.badge-sold, .badge-pending, .badge-partial { background: #d9770620; color: #d97706; padding: 2px 10px; border-radius: 20px; font-size: .75rem; font-weight: 600; }
+.badge-donated { background: #0891b220; color: #0891b2; padding: 2px 10px; border-radius: 20px; font-size: .75rem; font-weight: 600; }
+.badge-dead, .badge-rejected, .badge-unpaid { background: #dc262620; color: #dc2626; padding: 2px 10px; border-radius: 20px; font-size: .75rem; font-weight: 600; }
+.badge-returned { background: #7c3aed20; color: #7c3aed; padding: 2px 10px; border-radius: 20px; font-size: .75rem; font-weight: 600; }
+.badge-reassigned { background: #ea580c20; color: #ea580c; padding: 2px 10px; border-radius: 20px; font-size: .75rem; font-weight: 600; }
+
+/* Staff/member chat panels (not part of the original template) */
+.chat-layout { display: flex; gap: 16px; height: 70vh; }
+.chat-sidebar { width: 220px; border-right: 1px solid var(--border, #eef0f3); overflow-y: auto; }
+.chat-member { display: block; padding: 10px 12px; border-radius: 8px; text-decoration: none; color: inherit; }
+.chat-member.active, .chat-member:hover { background: #eef2ff; }
+.chat-window { flex: 1; display: flex; flex-direction: column; }
+.chat-messages { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.chat-bubble { max-width: 60%; padding: 8px 12px; border-radius: 12px; }
+.chat-bubble.me { align-self: flex-end; background: var(--green-700, #4f46e5); color: #fff; }
+.chat-bubble.them { align-self: flex-start; background: #f1f5f9; }
+.chat-time { display: block; font-size: .7rem; opacity: .7; margin-top: 4px; }
+.chat-form { display: flex; gap: 10px; margin-top: 10px; }
+
+/* ---------- Spacing and page structure ---------- */
+.page-content .card { margin-bottom: 1.25rem; }
+.page-content .alert { margin-bottom: 1rem; }
+.page-content h4 { margin: 1.25rem 0 .6rem; font-size: .9rem; }
+.card-header { flex-wrap: wrap; }
+.card-body .form-group { margin-bottom: 1rem; }
+.grid-2 > *, .grid-3 > * { min-width: 0; }
+.card-body .grid-2, .card-body .grid-3 { gap: 0 20px; }
+.form-card { max-width: 860px; }
+.form-actions { display: flex; gap: .6rem; margin-top: .5rem; }
+.form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0 1rem; }
+.section-form { padding-bottom: 1.25rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border); }
+.req { color: var(--red-600); }
+.check { display: flex; align-items: flex-start; gap: .6rem; margin-bottom: 1rem; font-weight: 400; cursor: pointer; }
+.check input { flex-shrink: 0; margin-top: .1rem; }
+.choice { border: 1px solid var(--border); border-radius: var(--radius); padding: .9rem 1rem 0; margin-bottom: 1rem; }
+.choice legend { font-size: .78rem; font-weight: 600; padding: 0 .4rem; }
+.notes { white-space: pre-line; margin-top: 1rem; font-size: .85rem; color: var(--text-secondary); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.quick-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.25rem; }
+[hidden] { display: none !important; }
+
+/* .form-control's plain background was hiding the dropdown arrow */
+select.form-control {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%236b7280'%3E%3Cpath fill-rule='evenodd' d='M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right .55rem center; background-size: 1rem; padding-right: 2.2rem;
+}
+#addRow { margin: .75rem 0 1.25rem; }
+
+/* ---------- Filters ---------- */
+.filter-bar { align-items: center; margin-bottom: 1rem; }
+.filter-bar .form-control { width: auto; flex: 0 1 190px; min-width: 0; }
+.filter-bar .search-box { flex: 1 1 240px; max-width: 360px; }
+.filter-bar label { display: flex; align-items: center; gap: .5rem; }
+.page-header .filter-bar { margin-bottom: 0; flex: 1; }
+
+/* ---------- Tables ---------- */
+.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+thead th.num { text-align: right; }
+th.actions, td.actions { width: 1%; text-align: right; white-space: nowrap; }
+td a { color: var(--green-700); font-weight: 600; }
+.empty-row { text-align: center; padding: 2rem 1rem; color: var(--text-muted); }
+.pagination-info { font-size: .78rem; color: var(--text-muted); }
+.pagination-info:first-child { margin-right: auto; }
+.item-select { min-width: 220px; }
+.with-unit { display: flex; align-items: center; gap: .5rem; }
+.with-unit input { min-width: 80px; }
+
+/* ---------- Three-dot action menu ---------- */
+.action-menu { display: inline-block; }
+.action-menu-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; border: 0; border-radius: 50%;
+  background: transparent; color: var(--gray-600); cursor: pointer;
+}
+.action-menu-btn:hover, .action-menu-btn[aria-expanded="true"] { background: var(--gray-200); color: var(--gray-900); }
+.action-menu-btn:focus-visible, .action-menu-item:focus-visible { outline: 2px solid var(--green-500); outline-offset: -2px; }
+.action-menu-list {
+  position: fixed; z-index: 1200; min-width: 190px; max-width: 280px; padding: .35rem;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: 0 10px 30px rgba(17, 24, 39, .16); text-align: left;
+}
+.action-menu-list form { margin: 0; }
+.action-menu-item, td a.action-menu-item {
+  display: flex; align-items: center; gap: .65rem; width: 100%; padding: .6rem .7rem;
+  border: 0; border-radius: var(--radius-sm); background: none; cursor: pointer; text-align: left; text-decoration: none;
+  font-family: inherit; font-size: .82rem; font-weight: 500; color: var(--text-secondary); white-space: normal;
+}
+.action-menu-item i { width: 16px; text-align: center; color: var(--text-muted); }
+.action-menu-item:hover { background: var(--gray-100); }
+.action-menu-item.danger, .action-menu-item.danger i { color: var(--red-600); }
+.action-menu-item.danger:hover { background: var(--red-50); }
+
+/* ---------- Stat cards ---------- */
+.stat-card { flex-direction: row; align-items: center; gap: .8rem; padding: 1rem; text-decoration: none; }
+.stat-card > i { width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: var(--green-100); color: var(--green-700); }
+.stat-card > div { min-width: 0; }
+.stat-value { display: block; font-size: 1rem; line-height: 1.25; overflow-wrap: anywhere; }
+.stats-grid { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+@media (max-width: 540px) {
+  .stats-grid { grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .stat-card { padding: .75rem; gap: .6rem; }
+  .stat-card > i { width: 32px; height: 32px; }
+  .user-info { display: none; }
+}
+
+/* ---------- Detail lists ---------- */
+.details { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin: 0; }
+.details dt { font-size: .72rem; color: var(--text-muted); margin-bottom: .2rem; }
+.details dd { margin: 0; font-size: .88rem; font-weight: 600; overflow-wrap: anywhere; }
+
+/* ---------- Statuses for the farm modules ---------- */
+.badge-growing, .badge-in_use, .badge-received { background: #16a34a20; color: #15803d; }
+.badge-harvesting, .badge-under_repair { background: #d9770620; color: #b45309; }
+.badge-completed { background: #2563eb20; color: #1d4ed8; }
+.badge-failed, .badge-overdue { background: #dc262620; color: #dc2626; }
+.badge-not_in_use, .badge-disposed { background: #6b728020; color: #4b5563; }
+
+/* ---------- Guide videos ---------- */
+.video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.25rem; }
+.video-grid .card { margin-bottom: 0; }
+.video-grid .empty-state { grid-column: 1 / -1; }
+.video-thumb { position: relative; display: block; aspect-ratio: 16 / 9; background: var(--green-950); }
+.video-thumb img, .video-thumb video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.video-play { position: absolute; inset: 0; margin: auto; width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(0, 0, 0, .6); color: #fff; }
+.video-info { display: flex; justify-content: space-between; gap: .5rem; padding: .9rem 1rem; }
+.video-info h3 { font-size: .9rem; margin: 0 0 .25rem; }
+.video-info h3 a { color: inherit; text-decoration: none; }
+.video-page { max-width: 1000px; }
+.video-frame { background: #000; aspect-ratio: 16 / 9; }
+.video-frame iframe, .video-frame video { width: 100%; height: 100%; border: 0; display: block; }
