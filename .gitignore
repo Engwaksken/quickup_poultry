@@ -26,5 +26,5 @@ auth.json
 !/public/uploads/*/.gitkeep
 error_log
 
-# Contains real credentials and personal data. Remove those before committing it.
-/database/seeders/DatabaseSeeder.php
+# Original seeder with real credentials and personal data. Never commit it.
+*.private.bak
