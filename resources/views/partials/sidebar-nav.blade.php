@@ -39,6 +39,7 @@
             ],
             'Help' => [['Guide Videos', 'circle-play', 'videos.index', 'videos.*', null]],
         ];
+    $unreadChats = $user ? \App\Models\ChatMessage::unreadCountFor($user) : 0;
 @endphp
 @foreach($groups as $group => $items)
     @php $items = array_filter($items, fn ($item) => $item[4] === null || ($user && $user->canAccessMenu($item[4]))); @endphp
@@ -46,7 +47,7 @@
         <div class="nav-group">
             <span class="nav-group-label">{{ $group }}</span>
             @foreach($items as [$label, $icon, $route, $pattern, $permission])
-                <a href="{{ route($route) }}" class="nav-item {{ request()->routeIs($pattern) ? 'active' : '' }}" @if(request()->routeIs($pattern)) aria-current="page" @endif><span class="nav-icon"><i class="fa-solid fa-{{ $icon }}"></i></span><span class="nav-label">{{ $label }}</span></a>
+                <a href="{{ route($route) }}" class="nav-item {{ request()->routeIs($pattern) ? 'active' : '' }}" @if(request()->routeIs($pattern)) aria-current="page" @endif><span class="nav-icon"><i class="fa-solid fa-{{ $icon }}"></i></span><span class="nav-label">{{ $label }}</span>@if($icon === 'comments')<span class="nav-badge-count" data-chat-badge @if(!$unreadChats) hidden @endif>{{ $unreadChats }}</span>@endif</a>
             @endforeach
         </div>
     @endif

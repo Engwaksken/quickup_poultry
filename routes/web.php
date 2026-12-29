@@ -149,6 +149,7 @@ Route::middleware('auth')->group(function () {
 
         // Member chat (staff side)
         Route::get('chat', [ChatController::class, 'index'])->name('chat.index');
+        Route::get('chat/create', [ChatController::class, 'create'])->name('chat.create');
         Route::post('chat', [ChatController::class, 'send'])->name('chat.send');
 
         // Users - admin only

@@ -352,3 +352,38 @@ document.addEventListener('change', function (e) {
     : '');
   if (tooBig) input.reportValidity();
 });
+
+/* Chat: Ctrl+Enter sends */
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Enter' || !(e.ctrlKey || e.metaKey) || !e.target.matches('[data-ctrl-enter]')) return;
+  e.preventDefault();
+  e.target.form.requestSubmit();
+});
+
+/* Chat: show new messages without a reload. Only the message area is replaced,
+   so a reply being typed is safe. Paused while the tab is hidden. */
+if (document.querySelector('[data-chat-live]')) {
+  setInterval(async function () {
+    if (document.hidden) return;
+    const address = window.location.href;
+    try {
+      const response = await fetch(address, { cache: 'no-store' });
+      if (!response.ok) return;
+      const fresh = new DOMParser().parseFromString(await response.text(), 'text/html');
+      const from = fresh.querySelector('[data-chat-live]');
+      const into = document.querySelector('[data-chat-live]');
+      // The person may have searched or replied while this was loading.
+      if (!from || !into || address !== window.location.href) return;
+
+      const badge = document.querySelector('[data-chat-badge]');
+      const freshBadge = fresh.querySelector('[data-chat-badge]');
+      if (badge && freshBadge) { badge.textContent = freshBadge.textContent; badge.hidden = freshBadge.hidden; }
+
+      if (into.dataset.version === undefined) {
+        if (from.innerHTML !== into.innerHTML && !into.contains(document.activeElement)) into.innerHTML = from.innerHTML;
+      } else if (Number(from.dataset.version) > Number(into.dataset.version)) {
+        into.replaceWith(from);
+      }
+    } catch (error) { /* offline: try again next time */ }
+  }, 20000);
+}

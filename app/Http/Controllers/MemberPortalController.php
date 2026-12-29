@@ -53,7 +53,8 @@ class MemberPortalController extends Controller
     public function chat(Request $request)
     {
         $member = $this->member($request);
-        $messages = ChatMessage::where('member_id', $member->id)->orderBy('created_at')->get();
+        $messages = $member->chatMessages()->with('sender')->orderBy('id')->get();
+        ChatMessage::unreadByMember($member)->update(['is_read' => true]);
 
         return view('member.chat', compact('member', 'messages'));
     }
@@ -62,7 +63,7 @@ class MemberPortalController extends Controller
     {
         $member = $this->member($request);
 
-        $data = $request->validate(['message' => ['required', 'string']]);
+        $data = $request->validate(['message' => ['required', 'string', 'max:5000']]);
 
         ChatMessage::create([
             'member_id' => $member->id,
@@ -71,6 +72,6 @@ class MemberPortalController extends Controller
             'message' => $data['message'],
         ]);
 
-        return redirect()->route('member.chat');
+        return redirect()->route('member.chat')->with('success', 'Message sent.');
     }
 }

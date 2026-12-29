@@ -53,6 +53,11 @@ class Member extends Model
         return $this->hasMany(ChatMessage::class);
     }
 
+    public function latestChatMessage()
+    {
+        return $this->hasOne(ChatMessage::class)->latestOfMany();
+    }
+
     public static function generateMembershipNumber(): string
     {
         $next = self::count() + 1;
