@@ -11,6 +11,7 @@
             <td>{{ $u->last_login?->format('d M Y H:i') ?? 'Never' }}</td>
             <td class="actions">
                 <x-action-menu>
+                    <x-menu-view :title="$u->name" />
                     <x-menu-link href="{{ route('users.edit', $u) }}" icon="pen">Edit</x-menu-link>
                     @if($u->id !== auth()->id())
                     <x-menu-delete action="{{ route('users.destroy', $u) }}" confirm="Delete this user?" />

@@ -9,6 +9,7 @@
             <td>{{ $fee->year ?? '—' }}</td>
             <td class="actions">
                 <x-action-menu>
+                    <x-menu-view :title="'Membership fee'" :extra="['Notes' => $fee->notes]" />
                     <x-menu-delete action="{{ route('fees.membership.destroy', $fee) }}" confirm="Delete this fee record?" />
                 </x-action-menu>
             </td>

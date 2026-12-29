@@ -152,3 +152,41 @@ td a { color: var(--green-700); font-weight: 600; }
 .video-page { max-width: 1000px; }
 .video-frame { background: #000; aspect-ratio: 16 / 9; }
 .video-frame iframe, .video-frame video { width: 100%; height: 100%; border: 0; display: block; }
+
+/* ---------- Pop-ups (public/assets/js/modal.js) ---------- */
+.app-dialog {
+  margin: auto; padding: 0; border: 0; width: min(1000px, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem);
+  border-radius: var(--radius-lg); background: var(--surface); color: var(--text-primary);
+  box-shadow: 0 24px 60px rgba(17, 24, 39, .3); overflow: hidden;
+}
+.app-dialog[open] { display: flex; flex-direction: column; }
+.app-dialog::backdrop { background: rgba(13, 31, 19, .55); }
+.app-dialog.is-form { width: min(780px, calc(100vw - 2rem)); }
+.app-dialog.is-small { width: min(420px, calc(100vw - 2rem)); }
+.app-dialog.is-document { height: calc(100dvh - 2rem); }
+.dialog-head { display: flex; align-items: center; gap: .5rem; padding: .8rem 1rem .8rem 1.25rem; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+.dialog-head h2 { flex: 1; min-width: 0; margin: 0; font-size: 1rem; overflow-wrap: anywhere; }
+.dialog-icon { width: 36px; height: 36px; border: 0; border-radius: 50%; background: none; color: var(--gray-600); font-size: 1rem; cursor: pointer; flex-shrink: 0; }
+.dialog-icon:hover { background: var(--gray-200); }
+.dialog-icon:focus-visible { outline: 2px solid var(--green-500); outline-offset: -2px; }
+.dialog-body { padding: 1.25rem; overflow-y: auto; overscroll-behavior: contain; min-height: 0; }
+.dialog-body .card { box-shadow: none; margin-bottom: 1.25rem; }
+.dialog-body .card:last-child { margin-bottom: 0; }
+.dialog-body .page-header h2 { display: none; }
+.dialog-body .alert { margin-bottom: 1rem; }
+.dialog-body iframe.document { width: 100%; height: 100%; border: 0; display: block; }
+.is-document .dialog-body { flex: 1; padding: 0; }
+.is-form .dialog-body .card { border: 0; border-radius: 0; max-width: none; margin: 0; overflow: visible; }
+.is-form .dialog-body .card > .card-header { display: none; }
+.is-form .dialog-body .card > .card-body { padding: 0; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: .6rem; padding: 0 1.25rem 1.25rem; }
+.dialog-loading { display: flex; justify-content: center; padding: 3rem; }
+.btn-delete { background: var(--red-600); color: #fff; }
+.btn-delete:hover { background: var(--red-700); }
+.form-control[aria-invalid="true"] { border-color: var(--red-600); }
+body.dialog-open { overflow: hidden; }
+#pageContent.loading { opacity: .5; pointer-events: none; }
+@media (max-width: 600px) {
+  .app-dialog:not(.is-small) { width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh; margin: 0; border-radius: 0; }
+  .dialog-body { padding: 1rem; }
+}

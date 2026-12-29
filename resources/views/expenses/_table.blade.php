@@ -11,6 +11,7 @@
             <td class="num">@money($expense->amount)</td>
             <td class="actions">
                 <x-action-menu>
+                    <x-menu-view :title="'Expense'" />
                     <x-menu-link href="{{ route('expenses.edit', $expense) }}" icon="pen">Edit</x-menu-link>
                     <x-menu-delete action="{{ route('expenses.destroy', $expense) }}" confirm="Delete this expense?" />
                 </x-action-menu>

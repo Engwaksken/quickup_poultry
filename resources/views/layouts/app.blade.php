@@ -1,3 +1,6 @@
+@if(request()->hasHeader('X-Modal'))
+@include('layouts.modal')
+@else
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -60,7 +63,7 @@
         </div>
     </header>
 
-    <main class="page-content">
+    <main class="page-content" id="pageContent">
         @if(session('success'))
             <div class="alert alert-success">{{ session('success') }}</div>
         @endif
@@ -82,6 +85,8 @@
 </div>
 
 <script src="{{ asset('assets/js/app.js') }}?v={{ @filemtime(public_path('assets/js/app.js')) }}"></script>
+<script src="{{ asset('assets/js/modal.js') }}?v={{ @filemtime(public_path('assets/js/modal.js')) }}"></script>
 @stack('scripts')
 </body>
 </html>
+@endif

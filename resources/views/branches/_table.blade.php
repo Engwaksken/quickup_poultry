@@ -14,6 +14,7 @@
             <td><span class="badge badge-{{ $branch->status }}">{{ ucfirst($branch->status) }}</span></td>
             <td class="actions">
                 <x-action-menu>
+                    <x-menu-view :title="$branch->name" />
                     <x-menu-link href="{{ route('branches.edit', $branch) }}" icon="pen">Edit</x-menu-link>
                     <x-menu-delete action="{{ route('branches.destroy', $branch) }}" confirm="Delete this branch?" />
                 </x-action-menu>

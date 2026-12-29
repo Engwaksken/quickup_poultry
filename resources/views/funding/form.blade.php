@@ -28,7 +28,7 @@
             <x-field name="notes" label="Notes" type="textarea" :value="$funding->notes" />
             <div class="form-actions">
                 <button type="submit" class="btn btn-primary">Save</button>
-                <a href="{{ $funding->exists ? route('funding.show', $funding) : route('funding.index') }}" class="btn btn-secondary">Cancel</a>
+                <a href="{{ $funding->exists ? route('funding.show', $funding) : route('funding.index') }}" class="btn btn-secondary" data-modal-close>Cancel</a>
             </div>
         </form>
     </div>
@@ -38,8 +38,8 @@
 @push('scripts')
 <script>
 (function () {
-    const type = document.getElementById('f-type');
     const loanFields = document.querySelector('[data-loan-only]');
+    const type = loanFields.closest('form').elements.type;
     const sync = () => { loanFields.hidden = type.value !== 'loan'; };
     type.addEventListener('change', sync);
     sync();

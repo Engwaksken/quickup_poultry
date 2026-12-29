@@ -12,6 +12,7 @@
             <td><span class="badge badge-{{ $investment->status }}">{{ ucfirst($investment->status) }}</span></td>
             <td class="actions">
                 <x-action-menu>
+                    <x-menu-view :title="'Investment by '.$investment->investor_name" :extra="['Return date' => $investment->return_date?->format('d M Y'), 'Notes' => $investment->notes]" />
                     <x-menu-link href="{{ route('investments.edit', $investment) }}" icon="pen">Edit</x-menu-link>
                     <x-menu-delete action="{{ route('investments.destroy', $investment) }}" confirm="Delete this investment?" />
                 </x-action-menu>

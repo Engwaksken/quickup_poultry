@@ -28,7 +28,7 @@
 
             <div class="form-actions">
                 <button type="submit" class="btn btn-primary">Create Invoice</button>
-                <a href="{{ route('sales.index') }}" class="btn btn-secondary">Cancel</a>
+                <a href="{{ route('sales.index') }}" class="btn btn-secondary" data-modal-close>Cancel</a>
             </div>
         </form>
     </div>

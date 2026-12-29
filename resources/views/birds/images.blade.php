@@ -26,7 +26,7 @@
                 <textarea name="notes" class="form-control"></textarea>
             </div>
             <button type="submit" class="btn btn-primary">Upload</button>
-            <a href="{{ route('birds.index') }}" class="btn btn-secondary">Back to Birds</a>
+            <a href="{{ route('birds.index') }}" class="btn btn-secondary" data-modal-close>Back to Birds</a>
         </form>
     </div>
 </div>

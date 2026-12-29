@@ -13,7 +13,7 @@
         @endif
         <x-action-menu :label="'Actions for '.$product->name">
             <x-menu-link href="{{ route('products.edit', $product) }}" icon="pen">Edit</x-menu-link>
-            <x-menu-link href="{{ route('products.index') }}" icon="arrow-left">All products</x-menu-link>
+            <x-menu-link href="{{ route('products.index') }}" icon="arrow-left" data-modal-close>All products</x-menu-link>
             <x-menu-delete action="{{ route('products.destroy', $product) }}" :confirm="'Delete '.$product->name.' and its stock history?'" />
         </x-action-menu>
     </div>

@@ -19,6 +19,7 @@
             <td>{{ ucfirst($bird->source) }}</td>
             <td class="actions">
                 <x-action-menu>
+                    <x-menu-view :title="'Bird '.$bird->tag_number" :extra="['Acquired' => $bird->acquisition_date?->format('d M Y'), 'Cost' => $bird->acquisition_cost > 0 ? 'UGX '.number_format($bird->acquisition_cost) : null, 'Description' => $bird->description, 'Notes' => $bird->notes]" />
                     <x-menu-link href="{{ route('birds.images', $bird) }}" icon="camera">Growth photos</x-menu-link>
                     <x-menu-link href="{{ route('birds.edit', $bird) }}" icon="pen">Edit</x-menu-link>
                     <x-menu-delete action="{{ route('birds.destroy', $bird) }}" confirm="Delete this bird?" />

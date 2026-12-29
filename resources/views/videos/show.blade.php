@@ -17,7 +17,7 @@
                 <p class="page-subtitle">{{ $video->category ?? 'General' }} · {{ $video->created_at->format('d M Y') }}</p>
             </div>
             <div class="toolbar-actions">
-                <a href="{{ route('videos.index') }}" class="btn btn-secondary">All videos</a>
+                <a href="{{ route('videos.index') }}" class="btn btn-secondary" data-modal-close>All videos</a>
                 @if(auth()->user()->isAdmin())
                     <x-action-menu label="Video actions">
                         <x-menu-link href="{{ route('videos.edit', $video) }}" icon="pen">Edit</x-menu-link>

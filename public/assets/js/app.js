@@ -191,7 +191,7 @@ document.querySelectorAll('.bar-fill[data-height], .chart-bar-fill[data-width]')
   function loadRegion(url, region) {
     region.classList.add('loading');
 
-    fetch(url, { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+    fetch(url, { headers: { 'X-Requested-With': 'XMLHttpRequest' }, cache: 'no-store' })
       .then(function (res) {
         if (!res.ok) throw new Error(res.status);
         return res.text();
@@ -318,12 +318,12 @@ wrapTables(document);
       return;
     }
 
-    if (open && (!open.contains(e.target) || e.target.closest('a.action-menu-item'))) close();
+    if (open && (!open.contains(e.target) || e.target.closest('.action-menu-item'))) close();
   });
 
   document.addEventListener('keydown', function (e) {
     if (!open) return;
-    if (e.key === 'Escape') { close(true); return; }
+    if (e.key === 'Escape') { e.preventDefault(); close(true); return; } // keeps a pop-up around it open
     if (e.key === 'Tab') { close(); return; }
     if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
 
@@ -338,35 +338,6 @@ wrapTables(document);
   window.addEventListener('scroll', function () { close(); }, true);
   window.addEventListener('resize', function () { close(); });
 })();
-
-/* Forms: ask before deleting, and stop double clicks saving twice */
-document.addEventListener('submit', function (e) {
-  const form = e.target;
-
-  if (form.dataset.confirm && !confirm(form.dataset.confirm)) {
-    e.preventDefault();
-    return;
-  }
-  if (e.defaultPrevented || form.method.toLowerCase() !== 'post') return;
-
-  setTimeout(function () {
-    form.querySelectorAll('button[type="submit"]').forEach(function (button) {
-      button.disabled = true;
-      if (button.dataset.busy) {
-        button.dataset.label = button.textContent;
-        button.textContent = button.dataset.busy;
-      }
-    });
-  }, 0);
-});
-
-window.addEventListener('pageshow', function (e) {
-  if (!e.persisted) return;
-  document.querySelectorAll('form button[type="submit"]:disabled').forEach(function (button) {
-    button.disabled = false;
-    if (button.dataset.label) button.textContent = button.dataset.label;
-  });
-});
 
 /* File inputs with data-max-bytes: say so at once instead of after a long upload */
 document.addEventListener('change', function (e) {

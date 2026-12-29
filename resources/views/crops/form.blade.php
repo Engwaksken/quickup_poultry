@@ -33,7 +33,7 @@
             <x-field name="notes" label="Notes" type="textarea" :value="$crop->notes" />
             <div class="form-actions">
                 <button type="submit" class="btn btn-primary">Save</button>
-                <a href="{{ $crop->exists ? route('crops.show', $crop) : route('crops.index') }}" class="btn btn-secondary">Cancel</a>
+                <a href="{{ $crop->exists ? route('crops.show', $crop) : route('crops.index') }}" class="btn btn-secondary" data-modal-close>Cancel</a>
             </div>
         </form>
     </div>

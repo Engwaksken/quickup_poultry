@@ -21,7 +21,7 @@
             <x-select name="status" label="Status" :options="['active' => 'Active', 'inactive' => 'Inactive (hidden from new sales)']" :value="$product->status" required />
             <div class="form-actions">
                 <button type="submit" class="btn btn-primary">Save</button>
-                <a href="{{ route('products.index') }}" class="btn btn-secondary">Cancel</a>
+                <a href="{{ route('products.index') }}" class="btn btn-secondary" data-modal-close>Cancel</a>
             </div>
         </form>
     </div>

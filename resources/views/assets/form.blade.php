@@ -37,7 +37,7 @@
             </label>
             <div class="form-actions">
                 <button type="submit" class="btn btn-primary">Save</button>
-                <a href="{{ route('assets.index') }}" class="btn btn-secondary">Cancel</a>
+                <a href="{{ route('assets.index') }}" class="btn btn-secondary" data-modal-close>Cancel</a>
             </div>
         </form>
     </div>

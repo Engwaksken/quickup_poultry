@@ -12,6 +12,7 @@
             <td class="num">@money($donation->amount)</td>
             <td class="actions">
                 <x-action-menu>
+                    <x-menu-view :title="'Donation from '.$donation->donor_name" :extra="['Notes' => $donation->notes]" />
                     <x-menu-link href="{{ route('donations.edit', $donation) }}" icon="pen">Edit</x-menu-link>
                     <x-menu-delete action="{{ route('donations.destroy', $donation) }}" confirm="Delete this donation?" />
                 </x-action-menu>

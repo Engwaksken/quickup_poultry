@@ -19,6 +19,7 @@
             <td><span class="badge badge-{{ $asset->status }}">{{ \App\Models\FarmAsset::STATUSES[$asset->status] ?? $asset->status }}</span></td>
             <td class="actions">
                 <x-action-menu :label="'Actions for '.$asset->name">
+                    <x-menu-view :title="$asset->name" :extra="['Bought from' => $asset->supplier, 'Branch' => $asset->branch?->name, 'Notes' => $asset->notes]" />
                     <x-menu-link href="{{ route('assets.edit', $asset) }}" icon="pen">Edit</x-menu-link>
                     <x-menu-delete action="{{ route('assets.destroy', $asset) }}" :confirm="'Delete '.$asset->name.'? If it was sold or thrown away, edit its status instead.'" />
                 </x-action-menu>

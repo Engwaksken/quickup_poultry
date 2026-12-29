@@ -9,7 +9,7 @@
     </div>
     <x-action-menu :label="'Actions for '.$crop->crop_name">
         <x-menu-link href="{{ route('crops.edit', $crop) }}" icon="pen">Edit</x-menu-link>
-        <x-menu-link href="{{ route('crops.index') }}" icon="arrow-left">All crops</x-menu-link>
+        <x-menu-link href="{{ route('crops.index') }}" icon="arrow-left" data-modal-close>All crops</x-menu-link>
         <x-menu-delete action="{{ route('crops.destroy', $crop) }}" :confirm="'Delete this planting of '.$crop->crop_name.'?'" />
     </x-action-menu>
 </div>

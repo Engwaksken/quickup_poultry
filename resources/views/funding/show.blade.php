@@ -10,7 +10,7 @@
     <x-action-menu :label="'Actions for '.$funding->source_name">
         <x-menu-link href="{{ route('assets.create', ['funding' => $funding->id]) }}" icon="tractor">Add asset bought with this</x-menu-link>
         <x-menu-link href="{{ route('funding.edit', $funding) }}" icon="pen">Edit</x-menu-link>
-        <x-menu-link href="{{ route('funding.index') }}" icon="arrow-left">All income sources</x-menu-link>
+        <x-menu-link href="{{ route('funding.index') }}" icon="arrow-left" data-modal-close>All income sources</x-menu-link>
         <x-menu-delete action="{{ route('funding.destroy', $funding) }}" :confirm="'Delete this record from '.$funding->source_name.'? Its ledger entries will be removed too.'" />
     </x-action-menu>
 </div>

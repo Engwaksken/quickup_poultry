@@ -12,6 +12,7 @@
             <td><span class="badge badge-{{ $member->status }}">{{ ucfirst($member->status) }}</span></td>
             <td class="actions">
                 <x-action-menu>
+                    <x-menu-view :title="$member->name" :extra="['Email' => $member->email, 'Address' => $member->address, 'Joined' => $member->joined_date ? \Illuminate\Support\Carbon::parse($member->joined_date)->format('d M Y') : null, 'Notes' => $member->notes]" />
                     <x-menu-link href="{{ route('members.edit', $member) }}" icon="pen">Edit</x-menu-link>
                     <x-menu-delete action="{{ route('members.destroy', $member) }}" confirm="Remove this member?" />
                 </x-action-menu>

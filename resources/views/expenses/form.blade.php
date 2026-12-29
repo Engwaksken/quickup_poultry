@@ -50,7 +50,7 @@
             @endif
 
             <button type="submit" class="btn btn-primary">Save</button>
-            <a href="{{ route('expenses.index') }}" class="btn btn-secondary">Cancel</a>
+            <a href="{{ route('expenses.index') }}" class="btn btn-secondary" data-modal-close>Cancel</a>
         </form>
     </div>
 </div>
